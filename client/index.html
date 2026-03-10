@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 AI Campaign Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- ============================================ -->
+        <!-- ШАПКА -->
+        <!-- ============================================ -->
+        <header>
+            <h1>🚀 AI Campaign Generator</h1>
+            <p class="subtitle">Создавайте рекламные кампании с помощью искусственного интеллекта</p>
+        </header>
+
+        <!-- ============================================ -->
+        <!-- ФОРМА СОЗДАНИЯ КАМПАНИИ -->
+        <!-- ============================================ -->
+        <section class="form-section">
+            <div class="section-header">
+                <h2>📝 Создать новую кампанию</h2>
+                <button id="openAssistant" class="btn-secondary">🤖 AI-Ассистент</button>
+            </div>
+
+            <form id="campaignForm">
+                <!-- Название продукта -->
+                <div class="form-group">
+                    <label for="productName">📦 Название продукта <span class="required">*</span></label>
+                    <input type="text" id="productName" name="productName" 
+                           placeholder="Например: iPhone 15 Pro" required>
+                </div>
+
+                <!-- Описание продукта -->
+                <div class="form-group">
+                    <label for="productDescription">📝 Описание продукта <span class="required">*</span></label>
+                    <textarea id="productDescription" name="productDescription" rows="4"
+                              placeholder="Опишите основные характеристики и преимущества продукта" required></textarea>
+                </div>
+
+                <!-- Отрасль -->
+                <div class="form-group">
+                    <label for="industry">🏢 Отрасль <span class="required">*</span></label>
+                    <select id="industry" name="industry" required>
+                        <option value="">Выберите отрасль</option>
+                        <option value="Технологии">Технологии</option>
+                        <option value="Электроника">Электроника</option>
+                        <option value="Мода">Мода</option>
+                        <option value="Еда и напитки">Еда и напитки</option>
+                        <option value="Образование">Образование</option>
+                        <option value="Здоровье">Здоровье</option>
+                        <option value="Финансы">Финансы</option>
+                        <option value="Недвижимость">Недвижимость</option>
+                        <option value="Туризм">Туризм</option>
+                        <option value="Другое">Другое</option>
+                    </select>
+                </div>
+
+                <!-- Тон коммуникации -->
+                <div class="form-group">
+                    <label for="tone">🎨 Тон коммуникации <span class="required">*</span></label>
+                    <select id="tone" name="tone" required>
+                        <option value="">Выберите тон</option>
+                        <option value="Профессиональный">Профессиональный</option>
+                        <option value="Дружелюбный">Дружелюбный</option>
+                        <option value="Энергичный">Энергичный</option>
+                        <option value="Формальный">Формальный</option>
+                        <option value="Креативный">Креативный</option>
+                    </select>
+                </div>
+
+                <!-- Целевая аудитория -->
+                <div class="form-group">
+                    <label for="targetAudience">🎯 Целевая аудитория</label>
+                    <input type="text" id="targetAudience" name="targetAudience"placeholder="Например: Мужчины 25-40 лет, интересующиеся технологиями">
+                </div>
+
+                 
+                <!-- 💰 БЮДЖЕТ -->
+    <div class="form-group">
+        <label for="budget">💰 Рекомендуемый бюджет (₽)</label>
+        <input 
+            type="number" 
+            id="budget" 
+            placeholder="Например: 50000"
+            min="0"
+            step="1000"
+        />
+    </div>
+
+                <!-- Платформы -->
+                <div class="form-group">
+                    <label>📱 Платформы <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="platform-yandex" name="platforms" value="yandex">
+                            <span>Яндекс.Директ</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="platform-vk" name="platforms" value="vk">
+                            <span>ВКонтакте</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="platform-telegram" name="platforms" value="telegram">
+                            <span>Telegram Ads</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Кнопка отправки -->
+                <button type="submit" class="btn-primary">
+                    🚀 Сгенерировать кампанию
+                </button>
+            </form>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- СПИСОК КАМПАНИЙ -->
+        <!-- ============================================ -->
+        <section class="campaigns-section">
+            <h2>📊 Созданные кампании</h2>
+            <div id="campaignsList"></div>
+        </section>
+
+    </div> <!-- 👈 ЗАКРЫВАЮЩИЙ ТЕГ ДЛЯ .container -->
+
+    <!-- ============================================ -->
+    <!-- МОДАЛЬНОЕ ОКНО AI-АССИСТЕНТА -->
+    <!-- ============================================ -->
+    <div id="assistantModal" class="modal">
+        <div class="modal-content">
+            <span id="closeAssistant" class="close">&times;</span>
+            <h2>🤖 AI-Ассистент для промптов</h2>
+            <p>Ответьте на вопросы, и AI создаст оптимальный промпт для вашей кампании</p>
+
+            <div class="form-group">
+                <label>💡 Какую проблему решает ваш продукт?</label>
+                <textarea id="pain" rows="3" 
+                          placeholder="Например: Долгая зарядка смартфона"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>⭐️ Что делает ваш продукт уникальным?</label>
+                <textarea id="uniqueness" rows="3" 
+                          placeholder="Например: Заряжается за 15 минут"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>🎯 Какой результат получит клиент?</label>
+                <textarea id="resultPromis" rows="3" 
+                          placeholder="Например: Всегда заряженный телефон"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>⏰ Почему нужно купить прямо сейчас?</label>
+                <textarea id="urgency" rows="2" 
+                          placeholder="Например: Скидка 30% до конца месяца"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>🚫 Чего избегать в рекламе?</label>
+                <textarea id="avoid" rows="2" 
+                          placeholder="Например: Не упоминать конкурентов"></textarea>
+            </div>
+
+            <button id="generatePrompt" class="btn-primary">✨ Сгенерировать промпт</button>
+        </div>
+    </div>
+
+    <!-- Индикатор загрузки -->
+    <div id="loader" class="loader" style="display: none;">
+        <div class="spinner"></div>
+        <p>Генерация промпта...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

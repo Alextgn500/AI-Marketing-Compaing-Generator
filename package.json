@@ -1,0 +1,19 @@
+{
+  "name": "ai-ad-campaign-generator",
+  "version": "1.0.0",
+  "description": "AI генератор рекламных кампаний",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js"
+  },
+  "dependencies": {
+    "cohere-ai": "^7.20.0",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

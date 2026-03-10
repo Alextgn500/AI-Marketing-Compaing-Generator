@@ -1,0 +1,46 @@
+# Зависимости
+node_modules/
+package-lock.json
+yarn.lock
+
+# Переменные окружения
+.env
+.env.local
+.env.production
+
+# Логи
+logs/
+*.log
+npm-debug.log*
+
+# Временные файлы
+tmp/
+temp/
+*.tmp
+
+# База данных
+*.sqlite
+*.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Сборка
+dist/
+build/
+out/
+
+# Тестирование
+coverage/
+.nyc_output/
+
+# Кэш
+.cache/
+.parcel-cache/
